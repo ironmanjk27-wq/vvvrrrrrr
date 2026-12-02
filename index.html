@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عرض وشرح السلامة بالواقع الافتراضي | Pixel VR Safety Guide</title>
+  <style>
+    :root {
+      --bg-color: #f4f7f5;
+      --card-bg: #ffffff;
+      --inner-bg: #f9fbfa;
+      --accent-color: #0f766e;
+      --accent-soft: rgba(15, 118, 110, 0.08);
+      --accent-border: rgba(15, 118, 110, 0.35);
+      --accent-green: #15803d;
+      --accent-green-soft: rgba(21, 128, 61, 0.08);
+      --accent-amber: #b45309;
+      --accent-amber-soft: rgba(180, 83, 9, 0.08);
+      --text-color: #1f2937;
+      --muted-text: #5b6572;
+      --border-color: #dce4e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      background-image:
+        linear-gradient(rgba(15, 118, 110, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 118, 110, 0.06) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--text-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .presentation-container {
+      background-color: var(--card-bg);
+      border: 3px solid #1f2937;
+      box-shadow:
+        -3px 0 0 0 #0f766e,
+        3px 0 0 0 #0f766e,
+        0 -3px 0 0 #0f766e,
+        0 3px 0 0 #0f766e,
+        7px 7px 0 0 rgba(16, 42, 39, 0.14);
+      width: 100%;
+      max-width: 1100px;
+      padding: 28px;
+      position: relative;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .header h1 {
+      color: #102a27;
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+      text-shadow: 2px 2px 0px rgba(15, 118, 110, 0.14);
+    }
+
+    .progress-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--inner-bg);
+      border: 2px solid #1f2937;
+      box-shadow: inset 0 0 0 2px var(--border-color);
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      color: var(--muted-text);
+    }
+
+    .progress-bar span {
+      color: var(--accent-color);
+      font-weight: bold;
+    }
+
+    .station-card {
+      background: var(--inner-bg);
+      border: 2px solid #1f2937;
+      box-shadow: 0 0 0 2px var(--border-color);
+      padding: 22px;
+      text-align: right;
+      position: relative;
+    }
+
+    .station-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .station-body {
+      display: flex;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .station-body.full-width .station-info {
+      flex: 1;
+    }
+
+    .station-info {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .media-slot {
+      flex: 0.8;
+      background: #ffffff;
+      border: 2px dashed #0f766e;
+      padding: 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .svg-icon {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+    }
+
+    .station-title {
+      color: #102a27;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-shadow: 1px 1px 0px rgba(15, 118, 110, 0.12);
+    }
+
+    .station-desc {
+      color: var(--text-color);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .point-box {
+      background: var(--accent-soft);
+      border-right: 4px solid var(--accent-color);
+      border-left: 2px solid var(--border-color);
+      border-top: 2px solid var(--border-color);
+      border-bottom: 2px solid var(--border-color);
+      padding: 12px 14px;
+      margin-bottom: 11px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #1f2937;
+    }
+
+    .point-box strong {
+      color: var(--accent-color);
+    }
+
+    .summary-box {
+      background: var(--accent-green-soft);
+      border-right: 4px solid var(--accent-green);
+      border-left: 2px solid var(--border-color);
+      border-top: 2px solid var(--border-color);
+      border-bottom: 2px solid var(--border-color);
+      padding: 12px 14px;
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #143622;
+    }
+
+    .summary-box strong {
+      color: var(--accent-green);
+    }
+
+    .intro-team-box {
+      background: var(--accent-soft);
+      border: 2px solid #1f2937;
+      box-shadow: 3px 3px 0 0 rgba(16, 42, 39, 0.12);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .intro-team-title {
+      color: var(--accent-color);
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .students-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .student-badge {
+      background: #ffffff;
+      border: 2px solid #1f2937;
+      box-shadow: 2px 2px 0 0 rgba(15, 118, 110, 0.16);
+      padding: 10px 12px;
+      font-weight: bold;
+      color: #102a27;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .questions-box {
+      background: var(--accent-amber-soft);
+      border-right: 4px solid var(--accent-amber);
+      border-left: 2px solid var(--border-color);
+      border-top: 2px solid var(--border-color);
+      border-bottom: 2px solid var(--border-color);
+      padding: 16px;
+      margin-bottom: 0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #451a03;
+      max-height: 480px;
+      overflow-y: auto;
+    }
+
+    .questions-box strong {
+      color: var(--accent-amber);
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.05rem;
+    }
+
+    .q-item {
+      background: #ffffff;
+      border: 2px solid #1f2937;
+      box-shadow: 3px 3px 0 0 rgba(16, 42, 39, 0.12);
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .q-text {
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #1f2937;
+      font-size: 0.95rem;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .option-btn {
+      background: #f3f4f6;
+      border: 2px solid #1f2937;
+      box-shadow: 2px 2px 0 0 rgba(31, 41, 55, 0.1);
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+
+    .option-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .option-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 0 0 0 0;
+    }
+
+    .option-btn.correct {
+      background: #dcfce7 !important;
+      border-color: #15803d !important;
+      color: #14532d !important;
+      font-weight: bold;
+      box-shadow: 2px 2px 0 0 #15803d;
+    }
+
+    .option-btn.incorrect {
+      background: #fee2e2 !important;
+      border-color: #b91c1c !important;
+      color: #7f1d1d !important;
+      box-shadow: 2px 2px 0 0 #b91c1c;
+    }
+
+    .score-card-box {
+      background: #f0fdf4;
+      border: 3px solid #15803d;
+      box-shadow: 4px 4px 0 0 rgba(21, 128, 61, 0.2);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .score-badge {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #15803d;
+      margin: 14px 0;
+      text-shadow: 2px 2px 0px rgba(21, 128, 61, 0.15);
+    }
+
+    .score-details {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+
+    .media-slot-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .media-slot-label {
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: var(--accent-amber);
+    }
+
+    .media-file-tag {
+      font-size: 0.82rem;
+      background: var(--accent-soft);
+      color: var(--accent-color);
+      border: 1px solid var(--accent-border);
+      padding: 3px 8px;
+      font-weight: bold;
+      direction: ltr;
+    }
+
+    .media-placeholder {
+      text-align: center;
+      padding: 40px 14px;
+      color: var(--muted-text);
+      font-size: 0.9rem;
+      line-height: 1.65;
+      margin: auto;
+    }
+
+    .media-preview {
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin: auto;
+      width: 100%;
+    }
+
+    .media-preview img,
+    .media-preview video {
+      max-width: 100%;
+      max-height: 280px;
+      border: 3px solid #0f766e;
+      box-shadow: 4px 4px 0 0 rgba(16, 42, 39, 0.22);
+      background: #111827;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      filter: contrast(1.12) saturate(1.15);
+      object-fit: contain;
+    }
+
+    .video-fallback-note {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--muted-text);
+      background: var(--inner-bg);
+      border: 1px solid var(--border-color);
+      padding: 8px 10px;
+      line-height: 1.55;
+      text-align: right;
+    }
+
+    .video-fallback-note code {
+      background: #eef2f0;
+      padding: 1px 5px;
+      border-radius: 3px;
+      color: #102a27;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .pixel-overlay {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .pixel-overlay::after {
+      content: " ";
+      display: block;
+      position: absolute;
+      top: 0; left: 0; bottom: 0; right: 0;
+      background: linear-gradient(rgba(255, 255, 255, 0) 50%, rgba(15, 23, 42, 0.14) 50%), linear-gradient(90deg, rgba(15, 118, 110, 0.03), rgba(255, 255, 255, 0.02), rgba(21, 128, 61, 0.03));
+      z-index: 2;
+      background-size: 100% 4px, 6px 100%;
+      pointer-events: none;
+    }
+
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .nav-btn {
+      flex: 1;
+      padding: 12px 16px;
+      border: 2px solid #1f2937;
+      box-shadow: 3px 3px 0 0 rgba(16, 42, 39, 0.22);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.1s ease;
+    }
+
+    .nav-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 0 rgba(16, 42, 39, 0.22);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .prev-btn {
+      background: #e5ebe8;
+      color: #1f2937;
+    }
+
+    .next-btn {
+      background: var(--accent-color);
+      color: #ffffff;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      background: #cbd5e1;
+      border: 2px solid #1f2937;
+      cursor: pointer;
+    }
+
+    .dot.active {
+      background: var(--accent-color);
+    }
+
+    @media (max-width: 850px) {
+      .station-body {
+        flex-direction: column;
+      }
+      .options-grid,
+      .students-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="presentation-container">
+    <div class="header">
+      <h1>عرض وشرح السلامة بالواقع الافتراضي</h1>
+    </div>
+
+    <div class="progress-bar">
+      <div>المحطة: <span id="current-station">1</span> من <span id="total-stations">10</span></div>
+      <div id="station-badge"><span>تدريب عملي آمن</span></div>
+    </div>
+
+    <div class="station-card">
+      <div class="station-top">
+        <div id="icon-container"></div>
+        <div class="station-title" id="station-title">جاري التحميل...</div>
+      </div>
+
+      <div class="station-body" id="station-body-wrapper">
+        <div class="station-info">
+          <p class="station-desc" id="station-desc"></p>
+          <div class="point-box" id="station-idea"></div>
+          <div class="summary-box" id="station-summary"></div>
+          <div class="questions-box" id="station-questions" style="display: none;"></div>
+        </div>
+
+        <div class="media-slot" id="media-slot-container">
+          <div class="media-slot-header">
+            <div class="media-slot-label" id="media-slot-label">وسائط المحطة</div>
+            <div class="media-file-tag" id="media-file-tag"></div>
+          </div>
+
+          <div class="media-placeholder" id="media-placeholder" style="display: none;">
+            لم يتم العثور على ملف الوسائط لهذه المحطة.
+          </div>
+
+          <div class="media-preview" id="media-preview"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-controls">
+      <button class="nav-btn prev-btn" id="prev-btn" onclick="prevStation()">المحطة السابقة</button>
+      <button class="nav-btn next-btn" id="next-btn" onclick="nextStation()">المحطة التالية</button>
+    </div>
+
+    <div class="dots" id="dots-container"></div>
+  </div>
+
+  <script>
+    // جدول ملفات الوسائط الثابتة في جذر مستودع GitHub بجانب index.html
+    const STATIC_GITHUB_VIDEOS = {
+      station1: "./video1.mp4",
+      station2: "./video2.mp4",
+      station3: "./video3.mp4",
+      station4: "./video4.mp4",
+      station5: "./video5.mp4"
+    };
+
+    const STATIC_GITHUB_IMAGES = {
+      outro: "./IMG_4093.jpeg"
+    };
+
+    const stations = [
+      {
+        title: "مقدمة العرض: فريق الإعداد والتعريف بالمشروع",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>`,
+        desc: "مرحباً بكم في عرض وشرح السلامة بالواقع الافتراضي، الذي يستعرض كيفية توظيف تقنيات الواقع الافتراضي والمحاكاة في رفع الوعي بالسلامة المهنية وتدريب العاملين على التعامل الآمن مع المخاطر والطوارئ.",
+        idea: "تقوم فكرة مشروعنا على تحويل إجراءات السلامة المهنية والوقاية من المخاطر إلى تجربة محاكاة تفاعلية بالواقع الافتراضي تتيح للمتدربين تقييم الخطر، واتخاذ القرار، والتدرّب على خطوات الاستجابة في بيئة آمنة خالية من المخاطر الفعلية قبل التطبيق الميداني.",
+        summary: "يهدف هذا العرض إلى تبسيط مفاهيم السلامة والوقاية عبر محطات تطبيقية وأسئلة مراجعة وتقييم تفاعلي.",
+        type: "intro",
+        noMedia: true,
+        students: [
+          "رغد سعيد",
+          "رغد السهلي",
+          "شهد الرشيدي",
+          "نوره القويز",
+          "منيره العثمان",
+          "كنوز خالد"
+        ]
+      },
+      {
+        title: "المحطة 1: اختيار أداة السلامة المناسبة",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M12 2v6M12 22v-6M4.93 4.93l4.24 4.24M19.07 19.07l-4.24-4.24M2 12h6M22 12h-6M4.93 19.07l4.24-4.24M19.07 4.93l-4.24 4.24"/></svg>`,
+        desc: "في سيناريوهات الواقع الافتراضي، يبدأ المتدرب بتقييم نوع الخطر أولاً قبل اختيار الأداة، مثل التمييز بين حريق المواد الصلبة العادية وحرائق الأجهزة الكهربائية أو السوائل.",
+        idea: "اختيار الأداة الخطأ في الواقع قد يزيد الخطر، بينما في المحاكاة يمكن للمتدرب تجربة الاختيار والتعلم من نتيجته بأمان.",
+        summary: "قراءة نوع الخطر أولاً هي الخطوة التي تسبق أي تدخل مباشر.",
+        type: "info",
+        mediaType: "video",
+        mediaSrc: STATIC_GITHUB_VIDEOS.station1
+      },
+      {
+        title: "المحطة 2: التسلسل الصحيح للتنفيذ تحت الضغط",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+        desc: "عند تطبيق إجراء عملي مثل استخدام مطفأة الحريق، يعتمد الأداء السليم على ترتيب الخطوات (سحب مسمار الأمان، توجيه الفوهة نحو قاعدة اللهب، الضغط، والتحريك بحركة مسح) بهدوء ودقة.",
+        idea: "التوتر في المواقف الطارئة يجعل البعض ينسى ترتيب الخطوات، والواقع الافتراضي يدرب العضلات والذهن على التسلسل الصحيح حتى يصبح مألوفاً.",
+        summary: "السرعة بلا ترتيب قد تضيع الوقت، والترتيب الصحيح يختصر الجهد والخطر.",
+        type: "info",
+        mediaType: "video",
+        mediaSrc: STATIC_GITHUB_VIDEOS.station2
+      },
+      {
+        title: "المحطة 3: التدريب على الحوادث والإسعافات الأولية",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
+        desc: "في سيناريوهات الإصابات وحالات الطوارئ، يتيح الواقع الافتراضي للموظف التمرّن على تقييم الحالة، وتأمين المكان، وطلب المساعدة، والتصرف الأولي دون تعريض أي شخص لأذى حقيقي.",
+        idea: "القراءة أو المشاهدة وحدها لا تكفي لبناء الثقة وقت الحدث المفاجئ، والمحاكاة تمنح تجربة عملية قريبة من الواقع.",
+        summary: "الأمان أولاً في المكان والموقف، ثم تبدأ خطوات التعامل مع الحالة.",
+        type: "info",
+        mediaType: "video",
+        mediaSrc: STATIC_GITHUB_VIDEOS.station3
+      },
+      {
+        title: "المحطة 4: قراءة النتائج وتحسين الأداء",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`,
+        desc: "بعد انتهاء أي سيناريو تدريبي، تظهر شاشة النتائج أو التقرير لتوضيح ما تم إنجازه بدقة وما يحتاج إلى تحسين، مثل سرعة القرار أو الانتباه لتنفيذ الخطوات أو تفعيل الإنذار.",
+        idea: "القيمة الحقيقية للتدريب ليست في إنهاء التجربة فقط، بل في مراجعة التفاصيل وتصحيح الأخطاء في المحاولة التالية.",
+        summary: "التغذية الراجعة الفورية تحوّل التجربة إلى تحسّن حقيقي ومستمر.",
+        type: "info",
+        mediaType: "video",
+        mediaSrc: STATIC_GITHUB_VIDEOS.station4
+      },
+      {
+        title: "المحطة 5: كيفية التصرف إذا انحرق شيء في المصنع",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+        desc: "إذا اشتعل شيء داخل المصنع في محاكاة الواقع الافتراضي، يبدأ التصرف بتفعيل جرس الإنذار وإبلاغ مسؤول السلامة فوراً، وفصل مصدر الطاقة أو المواد المغذية إن أمكن بأمان، وتقدير حجم الحريق قبل اتخاذ قرار الإطفاء أو الابتعاد.",
+        idea: "بيئة المصنع قد تحتوي على آلات كهربائية أو زيوت ومواد قابلة للاشتعال، لذا فإن مجازفة الإطفاء في حريق يتوسع أو استخدام مطفأة غير مناسبة قد يضاعف الخطر سريعاً.",
+        summary: "تفعيل الإنذار والإبلاغ أولاً، وتقييم الخطر بوعي: إذا كان صغيراً ومحصوراً ومناسباً للتدخل الآمن يُتعامل معه بحذر، وإلا فالسلامة والابتعاد الفوري أولاً.",
+        type: "info",
+        mediaType: "video",
+        mediaSrc: STATIC_GITHUB_VIDEOS.station5
+      },
+      {
+        title: "المحطة 6: أسئلة مراجعة التدريب",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+        desc: "أجيبوا عن الأسئلة الأربعة التالية المستندة مباشرة إلى المعلومات المذكورة في المحطات السابقة.",
+        idea: "الأسئلة مصممة للتقييم الذاتي المباشر بناءً على الشرح.",
+        summary: "اختر الإجابة الصحيحة لكل سؤال من الأسئلة الأربعة، ثم انتقل لصفحة التقييم.",
+        type: "quiz_page",
+        noMedia: true,
+        allQuestions: [
+          {
+            q: "ما الخطوة الأولى التي يبدأ بها المتدرب قبل اختيار أداة السلامة؟",
+            options: [
+              "تقييم نوع الخطر أولاً",
+              "الجري فوراً دون التفكير",
+              "فتح الباب الرئيسي للمصنع",
+              "إطفاء الأنوار بالكامل"
+            ],
+            correct: 0
+          },
+          {
+            q: "أين يتم توجيه فوهة مطفأة الحريق عند استخدامها؟",
+            options: [
+              "نحو قاعدة اللهب",
+              "نحو السقف مباشرة",
+              "نحو الأشخاص القريبين",
+              "نحو الأبواب فقط"
+            ],
+            correct: 0
+          },
+          {
+            q: "في حالات الإصابات والطوارئ، ما القاعدة الأساسية الأولى؟",
+            options: [
+              "الأمان في المكان والموقف أولاً",
+              "تحريك المصاب فوراً",
+              "تجاهل طلب المساعدة",
+              "استخدام أدوية غير معروفة"
+            ],
+            correct: 0
+          },
+          {
+            q: "إذا اشتعل شيء داخل المصنع، ما أول تصرف صحيح؟",
+            options: [
+              "تفعيل جرس الإنذار وإبلاغ مسؤول السلامة فوراً",
+              "التصوير قبل الإبلاغ",
+              "الكتمان وعدم إخبار أحد",
+              "فتح أنابيب الغاز"
+            ],
+            correct: 0
+          }
+        ]
+      },
+      {
+        title: "المحطة 7: صفحة التقييم",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+        desc: "هنا يتم عرض نتيجة إجاباتك على الأسئلة الأربعة ونسبتك المئوية في التقييم.",
+        idea: "مراجعة النتيجة تساعدك على معرفة مدى استيعابك لخطوات السلامة.",
+        summary: "تقرير التقييم بناءً على الأسئلة الأربعة.",
+        type: "score",
+        noMedia: true
+      },
+      {
+        title: "خاتمة العرض: السلامة وعي وممارسة مستمرة",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>`,
+        desc: "يُظهر الواقع الافتراضي أن التدريب الفعّال على السلامة لا يعتمد على حفظ التعليمات فحسب، بل على الممارسة الآمنة، وقراءة الموقف بهدوء، والالتزام بالخطوات الصحيحة في اللحظات الحاسمة كما يتضح في مشهد التزام العمال بإجراءات السلامة والوقاية داخل بيئة العمل.",
+        idea: "كل تجربة محاكاة تمنح الموظف فرصة لبناء ثقة واقعية وتقليل أخطاء التوتر قبل مواجهة أي موقف فعلي في بيئة العمل.",
+        summary: "سلامتنا تبدأ من الوعي المبكر، والتدريب المستمر، والتصرف المسؤول في كل موقف.",
+        type: "info",
+        mediaType: "image",
+        mediaSrc: STATIC_GITHUB_IMAGES.outro
+      },
+      {
+        title: "المصادر والإسناد: شركة Next World XR",
+        icon: `<svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="#0f766e" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+        desc: "تُعنى شركة Next World XR بتطوير حلول وتجارب الواقع الافتراضي (VR) والواقع الممتد (XR) المخصصة للتدريب العملي والمهني، حيث تبني بيئات محاكاة تفاعلية تساعد المتدربين على ممارسة الإجراءات والتعامل مع السيناريوهات التشغيلية وحالات الطوارئ في بيئة افتراضية آمنة وقابلة لقياس الأداء.",
+        idea: "إسناد المواد المرئية: تم أخذ الفيديوهات التوضيحية المستخدمة في هذا العرض من شركة Next World XR لأغراض الشرح والتدريب التعليمي.",
+        summary: "المصدر الأساسي لمقاطع المحاكاة التوضيحية في العرض: شركة Next World XR.",
+        type: "credits",
+        noMedia: true
+      }
+    ];
+
+    const userAnswers = {};
+    let currentIndex = 0;
+
+    document.getElementById('total-stations').innerText = stations.length;
+
+    function selectOption(qIdx, oIdx) {
+      userAnswers[qIdx] = oIdx;
+      renderStation();
+    }
+
+    function calculateScore() {
+      let total = 0;
+      let correct = 0;
+      const quizStation = stations.find(s => s.type === 'quiz_page');
+
+      if (quizStation && quizStation.allQuestions) {
+        quizStation.allQuestions.forEach((q, qIdx) => {
+          total++;
+          if (userAnswers[qIdx] === q.correct) {
+            correct++;
+          }
+        });
+      }
+
+      return { total, correct, percentage: Math.round((correct / (total || 1)) * 100) };
+    }
+
+    function renderDots() {
+      const container = document.getElementById('dots-container');
+      container.innerHTML = '';
+      stations.forEach((_, idx) => {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (idx === currentIndex ? ' active' : '');
+        dot.onclick = () => {
+          currentIndex = idx;
+          renderStation();
+        };
+        container.appendChild(dot);
+      });
+    }
+
+    function renderMediaSlot() {
+      const s = stations[currentIndex];
+      const placeholder = document.getElementById('media-placeholder');
+      const preview = document.getElementById('media-preview');
+      const fileTag = document.getElementById('media-file-tag');
+      const slotLabel = document.getElementById('media-slot-label');
+
+      if (!s.mediaSrc) {
+        slotLabel.textContent = 'وسائط المحطة';
+        fileTag.textContent = '';
+        placeholder.style.display = 'block';
+        preview.style.display = 'none';
+        preview.innerHTML = '';
+        return;
+      }
+
+      const cleanFileName = s.mediaSrc.replace(/^\.\//, '');
+      fileTag.textContent = cleanFileName;
+      placeholder.style.display = 'none';
+      preview.style.display = 'block';
+
+      if (s.mediaType === 'image') {
+        slotLabel.textContent = 'صورة ختامية للعرض';
+        preview.innerHTML = `
+          <div class="pixel-overlay">
+            <img src="${s.mediaSrc}" alt="${s.title}">
+          </div>
+          <div class="video-fallback-note">
+            ملف صورة ثابت في المستودع: <code>${cleanFileName}</code> — يُعرض مباشرة عند رفعه بجانب <code>index.html</code> في GitHub.
+          </div>
+        `;
+      } else {
+        slotLabel.textContent = 'فيديو توضيحي للمحطة';
+        preview.innerHTML = `
+          <div class="pixel-overlay">
+            <video controls preload="metadata" playsinline>
+              <source src="${s.mediaSrc}" type="video/mp4">
+              متصفحك لا يدعم تشغيل وسائط الفيديو المباشرة.
+            </video>
+          </div>
+          <div class="video-fallback-note">
+            ملف فيديو ثابت في المستودع: <code>${cleanFileName}</code> — يُشغّل مباشرة عند رفعه بجانب <code>index.html</code> في GitHub.
+          </div>
+        `;
+      }
+    }
+
+    function renderStation() {
+      const s = stations[currentIndex];
+      document.getElementById('current-station').innerText = currentIndex + 1;
+      document.getElementById('icon-container').innerHTML = s.icon;
+      document.getElementById('station-title').innerText = s.title;
+      document.getElementById('station-desc').innerText = s.desc;
+      document.getElementById('station-idea').innerHTML = `<strong>الفكرة الأساسية:</strong> ${s.idea}`;
+      document.getElementById('station-summary').innerHTML = `<strong>خلاصة سريعة:</strong> ${s.summary}`;
+
+      const qContainer = document.getElementById('station-questions');
+      const mediaSlotContainer = document.getElementById('media-slot-container');
+      const stationBodyWrapper = document.getElementById('station-body-wrapper');
+
+      if (s.noMedia) {
+        mediaSlotContainer.style.display = 'none';
+        stationBodyWrapper.classList.add('full-width');
+      } else {
+        mediaSlotContainer.style.display = 'flex';
+        stationBodyWrapper.classList.remove('full-width');
+        renderMediaSlot();
+      }
+
+      if (s.type === 'intro') {
+        qContainer.style.display = 'block';
+        let badgesHtml = '';
+        s.students.forEach(name => {
+          badgesHtml += `<div class="student-badge">${name}</div>`;
+        });
+        qContainer.innerHTML = `
+          <div class="intro-team-box">
+            <span class="intro-team-title">إعداد الطالبات</span>
+            <div class="students-grid">${badgesHtml}</div>
+          </div>
+        `;
+      } else if (s.type === 'quiz_page') {
+        qContainer.style.display = 'block';
+        let qHtml = `<strong>أسئلة مراجعة التدريب (اختر الإجابة الصحيحة):</strong>`;
+
+        s.allQuestions.forEach((q, qIdx) => {
+          const selected = userAnswers[qIdx];
+          qHtml += `<div class="q-item">
+            <div class="q-text">${qIdx + 1}. ${q.q}</div>
+            <div class="options-grid">`;
+
+          q.options.forEach((opt, oIdx) => {
+            let btnClass = 'option-btn';
+            if (selected !== undefined) {
+              if (oIdx === q.correct) {
+                btnClass += ' correct';
+              } else if (selected === oIdx) {
+                btnClass += ' incorrect';
+              }
+            }
+
+            qHtml += `<button class="${btnClass}" onclick="selectOption(${qIdx}, ${oIdx})">${opt}</button>`;
+          });
+
+          qHtml += `</div></div>`;
+        });
+
+        qContainer.innerHTML = qHtml;
+      } else if (s.type === 'score') {
+        qContainer.style.display = 'block';
+        const scoreData = calculateScore();
+        let evaluationMsg = "";
+
+        if (scoreData.percentage >= 75) {
+          evaluationMsg = "ممتاز! إجاباتك تعكس فهماً واضحاً لخطوات السلامة.";
+        } else if (scoreData.percentage >= 50) {
+          evaluationMsg = "جيد، يُستحسن مراجعة النقاط التي لم تُجب عنها بدقة.";
+        } else {
+          evaluationMsg = "يُفضل مراجعة المحطات السابقة ثم إعادة المحاولة.";
+        }
+
+        qContainer.innerHTML = `
+          <div class="score-card-box">
+            <strong style="font-size:1.15rem; color:#15803d;">نتيجة التقييم</strong>
+            <div class="score-badge">${scoreData.percentage}%</div>
+            <div class="score-details">
+              الإجابات الصحيحة: <strong>${scoreData.correct}</strong> من أصل <strong>${scoreData.total}</strong> أسئلة.<br>
+              <strong>التقييم:</strong> ${evaluationMsg}
+            </div>
+          </div>
+        `;
+      } else if (s.type === 'credits') {
+        qContainer.style.display = 'block';
+        qContainer.innerHTML = `
+          <div class="point-box" style="margin-bottom:0;">
+            <strong>إسناد الفيديوهات التوضيحية:</strong> تم أخذ الفيديوهات من شركة <strong>Next World XR</strong> لتوضيح سيناريوهات التدريب والمحاكاة بالواقع الافتراضي في هذا العرض.
+          </div>
+        `;
+      } else {
+        qContainer.style.display = 'none';
+      }
+
+      document.getElementById('prev-btn').disabled = currentIndex === 0;
+      document.getElementById('next-btn').disabled = currentIndex === stations.length - 1;
+
+      renderDots();
+    }
+
+    function nextStation() {
+      if (currentIndex < stations.length - 1) {
+        currentIndex++;
+        renderStation();
+      }
+    }
+
+    function prevStation() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderStation();
+      }
+    }
+
+    renderStation();
+  </script>
+</body>
+</html>
